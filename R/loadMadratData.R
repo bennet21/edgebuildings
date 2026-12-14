@@ -22,7 +22,7 @@ loadMadratData <- function(inputdataRevision,
 
 
   # fixed regional resolution
-  regionmap <- toolGetMapping("regionmappingEdgeBuildings.csv", "regional", where = "mredgebuildings")
+  regionmap <- toolGetMapping("regionmappingEdgeBuildingsETP.csv", "regional", where = "mredgebuildings")
 
   # LOAD TGZ FILES--------------------------------------------------------------
 
