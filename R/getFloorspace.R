@@ -11,8 +11,9 @@
 #' accounting for the scenario-evolving income elasticity, and a lambda
 #' convergence of that deviation towards the regression.
 #' Residential floor space depends on income and population density, commercial
-#' floor space on income alone. An optional upper cap is applied to residential
-#' floor space only.
+#' floor space on income alone. Optional upper caps on per-capita floor space can
+#' be set separately for residential (\code{floorspaceCap}) and commercial
+#' (\code{floorspaceCapCommercial}) floor space.
 #'
 #' The function returns residential, commercial and their sum (\code{buildings}),
 #' each in absolute floor space (m2, bare variable names) and per capita
@@ -58,15 +59,18 @@ getFloorspace <- function(config,
   # upper temporal threshold of historic data
   endOfHistory <- config[scen, "endOfHistory"] %>% unlist()
 
-  # optional upper floor space limit (residential only)
-  capFloor <- config[scen, "floorspaceCap"]
-  capFloor <- if (capFloor != "NULL") {
-    capFloor %>%
+  # optional upper floor space limits per capita
+  readCap <- function(switch) {
+    cap <- config[scen, switch]
+    if (cap == "NULL") {
+      return(NULL)
+    }
+    cap %>%
       buildScenInput(subtype = "mapping", regionmap = regionmap) %>%
       rename(capFloor = "value")
-  } else {
-    NULL
   }
+  capFloorRes <- readCap("floorspaceCap")
+  capFloorCom <- readCap("floorspaceCapCommercial")
 
 
   # PRE-PROCESS DATA -----------------------------------------------------------
@@ -102,11 +106,11 @@ getFloorspace <- function(config,
 
   # PROCESS DATA ---------------------------------------------------------------
 
-  # per-variable model specification: residential uses income + density and is
-  # capped, commercial uses income only and is not capped
+  # per-variable model specification: residential uses income + density,
+  # commercial uses income only; both can be capped
   specs <- list(
-    residential = list(predictors = c("gdppop", "density"), capFloor = capFloor),
-    commercial  = list(predictors = c("gdppop"),            capFloor = NULL)
+    residential = list(predictors = c("gdppop", "density"), capFloor = capFloorRes),
+    commercial  = list(predictors = c("gdppop"),            capFloor = capFloorCom)
   )
 
   projections <- lapply(names(specs), function(varName) {
@@ -278,7 +282,7 @@ getFloorspace <- function(config,
 #' modified elasticity only acts on income growth, the projection is corrected
 #' by a growth term (equivalent to the underlying iterative formulation). The
 #' region-specific deviation \code{logResidual} converges towards the regression
-#' via lambda. When \code{capFloor} is supplied (residential only), an upper cap
+#' via lambda. When \code{capFloor} is supplied, an upper cap
 #' is applied: if historic floor space already exceeds the cap it is gradually
 #' decreased towards it, otherwise the minimum of projection and cap is taken.
 #'
@@ -332,7 +336,7 @@ getFloorspace <- function(config,
   projection <- bind_rows(histData, projData) %>%
     mutate(m2capProjected = .data[["m2capRaw"]] / exp(.data[["lambda"]] * .data[["logResidual"]]))
 
-  # apply the upper cap (residential only)
+  # apply the upper cap (if supplied for this floor space type)
   if (!is.null(capFloor) && is.data.frame(capFloor)) {
     histCap <- filter(projection, .data[["period"]] <= endOfHistory)
 

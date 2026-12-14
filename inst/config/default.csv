@@ -58,7 +58,8 @@ speed;year in which long-term target values are reached;NA;2300
 speed_fullconv;year in which mid-term target values are reached;NA;2070
 speed_expconv;year in which exponential convergence is reached for regional activities above global;NA;2070
 sharpness_expconv;sharpness parameter for exponential convergence curve (higher = steeper initial rise);NA;2.5
-floorspaceCap;cap on floorspace per capita in m2;NA;NULL
+floorspaceCap;cap on residential floorspace per capita in m2;NA;NULL
+floorspaceCapCommercial;cap on commercial floorspace per capita in m2;NA;NULL
 incomeThresholdEC;income threshold above which low-affluence energy carrier end use combiations are phased out in USD2017/cap;NA;24628
 incomeThresholdUvalue;between zero and this threshold in USD2017/cap, the factor between global U-values estimates and local values decrease from multiUValue to one;NA;24628
 multiUValue;multiple of the global Uvalue estimate that is assumed for low-income regions;NA;1.5
