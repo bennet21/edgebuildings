@@ -79,9 +79,9 @@ visualiseScenarios <- function(path, outputFile = NULL, recoverRegions = "DEU") 
 
   ## mapping ====
 
-  mapping <- toolGetMapping(name  = "regionmappingEDGE.csv",
+  mapping <- toolGetMapping(name  = "regionmappingEdgeBuildings.csv",
                             type  = "regional",
-                            where = "mredgebuildings")
+                            where = "mrcommonsenergy")
   eurRegions <- mapping %>%
     filter(.data[["RegionCode"]] == "EUR") %>%
     getElement("RegionCodeEUR")

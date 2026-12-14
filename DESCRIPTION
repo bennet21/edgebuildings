@@ -43,6 +43,7 @@ Imports:
   magclass,
   magrittr,
   minpack.lm,
+  mrcommonsenergy (>= 0.8.0),
   piamutils,
   pkgload,
   purrr,
