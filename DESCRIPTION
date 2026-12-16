@@ -1,6 +1,6 @@
 Package: edgebuildings
 Title: Model for the projection of global energy demand in the buildings sector
-Version: 0.8.0
+Version: 0.8.1
 Authors@R: c(
   person(given = "Antoine", family = "Levesque",
          role = c("aut")),
@@ -64,6 +64,6 @@ Suggests:
   rmarkdown,
   rprojroot,
   xmpdf
-Date: 2026-08-26
+Date: 2026-12-16
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

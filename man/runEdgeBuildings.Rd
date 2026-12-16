@@ -9,7 +9,7 @@ runEdgeBuildings(
   outputDir = "./output",
   reporting = NULL,
   madratDir = NULL,
-  inputdataRevision = "0.5.12",
+  inputdataRevision = "0.6.0",
   forceDownload = FALSE,
   scenario = NULL,
   includeClimate = FALSE

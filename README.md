@@ -1,8 +1,8 @@
 # Model for the projection of global energy demand in the buildings sector
 
-R package **edgebuildings**, version **0.8.0**
+R package **edgebuildings**, version **0.8.1**
 
-   [![R build status](https://github.com/hagento/edgebuildings/workflows/check/badge.svg)](https://github.com/hagento/edgebuildings/actions) [![codecov](https://codecov.io/gh/hagento/edgebuildings/branch/master/graph/badge.svg)](https://app.codecov.io/gh/hagento/edgebuildings) [![r-universe](https://pik-piam.r-universe.dev/badges/edgebuildings)](https://pik-piam.r-universe.dev/builds)
+   [![R build status](https://github.com/bennet21/edgebuildings/workflows/check/badge.svg)](https://github.com/bennet21/edgebuildings/actions) [![codecov](https://codecov.io/gh/bennet21/edgebuildings/branch/master/graph/badge.svg)](https://app.codecov.io/gh/bennet21/edgebuildings) [![r-universe](https://pik-piam.r-universe.dev/badges/edgebuildings)](https://pik-piam.r-universe.dev/builds)
 
 ## Purpose and Functionality
 
@@ -55,7 +55,7 @@ In case of questions / problems please contact Robin Hasse <robin.hasse@pik-pots
 
 To cite package **edgebuildings** in publications use:
 
-Levesque A, Hasse R, Tockhorn H, Rosemann R, Führlich P (2026). "edgebuildings: Model for the projection of global energy demand in the buildings sector." Version: 0.8.0.
+Levesque A, Hasse R, Tockhorn H, Rosemann R, Führlich P (2026). "edgebuildings: Model for the projection of global energy demand in the buildings sector." Version: 0.8.1.
 
 A BibTeX entry for LaTeX users is
 
@@ -63,8 +63,10 @@ A BibTeX entry for LaTeX users is
 @Misc{,
   title = {edgebuildings: Model for the projection of global energy demand in the buildings sector},
   author = {Antoine Levesque and Robin Hasse and Hagen Tockhorn and Ricarda Rosemann and Pascal Führlich},
-  date = {2026-08-26},
+  date = {2026-12-16},
   year = {2026},
-  note = {Version: 0.8.0},
+  note = {Version: 0.8.1},
 }
 ```
+
+<!-- end of generated readme -->
